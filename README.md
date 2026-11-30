@@ -17,3 +17,8 @@ Team members:
 ## Milestone 3
 
 [Report](milestone3/output/Group7_Milestone3.pdf) · [Data and reproduction instructions](milestone3/README.md) · [Codebook](milestone3/data/codebook.md)
+
+
+## My contribution — Ghiffar Tabina Muhammad
+
+I added the Milestone 3 figures, report, and reproducible player-season data, revised the report text, and linked the Milestone 2 proposal and analysis files from this README.
