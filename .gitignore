@@ -1,4 +1,7 @@
-data_raw/
 .Rproj.user/
 .Rhistory
 .RData
+.Ruserdata
+
+# Raw downloads are large (~62 MB); rebuild them with 01_build_data.R
+data_raw/
