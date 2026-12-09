@@ -3,7 +3,9 @@
 # Figure 1: market value distribution by league (10th/25th/50th/75th/90th percentiles).
 # Figure 2: median market value by position, Premier League vs. other four leagues pooled.
 
-library(tidyverse)
+library(readr)
+library(dplyr)
+library(ggplot2)
 
 dir.create("output", showWarnings = FALSE)
 ps <- read_csv("data/player_seasons.csv", show_col_types = FALSE)
@@ -21,7 +23,7 @@ league_summary <- ps |>
             p90 = quantile(value_m_eur, 0.90)) |>
   mutate(is_pl = league == "Premier League",
          label = paste0(league, "\n(n = ", scales::comma(n), ")"),
-         label = fct_reorder(label, med))
+         label = reorder(label, med))
 
 print(league_summary)
 

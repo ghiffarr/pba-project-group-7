@@ -30,9 +30,7 @@ Open `pba-project-group-7.Rproj` in RStudio and run the scripts in order. Requir
 
 ## Milestone 3
 
-[Report](milestone3/output/Group7_Milestone3.pdf) · [Original Python code and reproduction instructions](milestone3/README.md)
-
-The `milestone3/` folder keeps the code exactly as submitted for Milestone 3. The same figures are now rebuilt in R by `02_figures.R`, from the same sample.
+[Report](milestone3/output/Group7_Milestone3.pdf) · [R figure script](02_figures.R) · [Run instructions](milestone3/README.md)
 
 ## Milestone 4
 
