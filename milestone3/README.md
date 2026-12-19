@@ -1,11 +1,25 @@
-# Milestone 3 in R
+# Group 7 - Milestone 3
+Submit output/Group7_Milestone3.pdf.
 
-Open the Group 7 RStudio project at the repository root and run the following command.
+## Run
+Python 3.12 was used. Install dependencies with:
+pip install pandas numpy reportlab
+Recreate the figures and report from the supplied cleaned data:
+python 02_figures_report.py
 
-```r
-source("02_figures.R")
-```
+Rebuild from original public source files (network required):
+python 00_download.py
+python 01_build_data.py
+python 02_figures_report.py
 
-The [R script](../02_figures.R) uses readr, dplyr, ggplot2 and scales. It reads the [shared dataset](../data/player_seasons.csv) and produces [Figure 1](../output/figure1.png) and [Figure 2](../output/figure2.png). The [data preparation script](../01_build_data.R) rebuilds the shared dataset with tidyverse.
-
-The [original report](output/Group7_Milestone3.pdf) and its input files are preserved here. The R charts use the same player-seasons and valuation statistics with updated styling. The [original Python workflow](https://github.com/ghiffarr/pba-project-group-7/tree/7d954c5/milestone3) is available in the submission history.
+The code runs relative to its own directory. No R installation or API key is needed.
+Raw compressed source files are excluded from this ZIP (~62 MB combined).
+source_manifest.json stores exact URLs, byte sizes and SHA256 checksums from the download on 2026-11-13.
+00_download.py rejects changed source bytes instead of silently claiming exact reproduction.
+The supplied cleaned CSV and summary files reproduce the submitted figures without downloading anything.
+The report script reads summaries produced by 01_build_data.py; rerun the build after changing sample rules.
+output/ contains the submission PDF and standalone PDF/SVG figures.
+data/codebook.md defines the fields and sample rules. data/audit.json records sample attrition. data/league_summary.csv and position_summary.csv are chart inputs.
+No model has been fitted. This milestone is descriptive.
+The original proposal's statistics were unverified. The verified report uses 2015/16-2024/25 (ten seasons).
+2025/26 is excluded because source valuations stop before July 2026.

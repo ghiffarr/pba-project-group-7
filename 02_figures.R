@@ -1,18 +1,13 @@
-# 02_figures.R
-# Milestone 3 figures, rebuilt in ggplot2 from data/player_seasons.csv.
-# Figure 1: market value distribution by league (10th/25th/50th/75th/90th percentiles).
-# Figure 2: median market value by position, Premier League vs. other four leagues pooled.
+# Milestone 3 figures (Figures 1 and 2).
 
-library(readr)
-library(dplyr)
-library(ggplot2)
+library(tidyverse)
 
 dir.create("output", showWarnings = FALSE)
 ps <- read_csv("data/player_seasons.csv", show_col_types = FALSE)
 
 teal <- "#087F8C"; grey <- "#8094A5"
 
-# ---- Figure 1 --------------------------------------------------------------
+# Figure 1
 league_summary <- ps |>
   group_by(league) |>
   summarise(n   = n(),
@@ -23,7 +18,7 @@ league_summary <- ps |>
             p90 = quantile(value_m_eur, 0.90)) |>
   mutate(is_pl = league == "Premier League",
          label = paste0(league, "\n(n = ", scales::comma(n), ")"),
-         label = reorder(label, med))
+         label = fct_reorder(label, med))
 
 print(league_summary)
 
@@ -44,7 +39,7 @@ fig1 <- ggplot(league_summary, aes(x = label, fill = is_pl)) +
 
 ggsave("output/figure1.png", fig1, width = 8, height = 4.5, dpi = 200)
 
-# ---- Figure 2 --------------------------------------------------------------
+# Figure 2
 position_summary <- ps |>
   mutate(group = if_else(premier_league == 1, "Premier League", "Other four leagues pooled"),
          position = factor(position, levels = c("Goalkeeper", "Defender", "Midfield", "Attack"))) |>
